@@ -10,11 +10,11 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "Data"
 
 
-DB_HOST = os.getenv("DB_HOST", "localhost")
-DB_PORT = int(os.getenv("DB_PORT", "5432"))
-DB_NAME = os.getenv("DB_NAME", "transparencia")
-DB_USER = os.getenv("DB_USER", "")
-DB_PASSWORD = os.getenv("DB_PASSWORD", "")
+DB_HOST = os.getenv("PG_HOST") or os.getenv("DB_HOST", "localhost")
+DB_PORT = int(os.getenv("PG_PORT") or os.getenv("DB_PORT", "5432"))
+DB_NAME = os.getenv("PG_DATABASE") or os.getenv("DB_NAME", "transparencia")
+DB_USER = os.getenv("PG_USER") or os.getenv("DB_USER", "postgres")
+DB_PASSWORD = os.getenv("PG_PASSWORD") or os.getenv("DB_PASSWORD", "")
 
 
 DRIVE_FILE_ID = os.getenv("DRIVE_FILE_ID", "")
