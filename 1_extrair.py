@@ -23,7 +23,7 @@ NOME_BANCO = getattr(
 
 
 def normalizar_nome_coluna(nome: str) -> str:
-    """Converte nomes de colunas do CSV para snake_case sem acentos."""
+
     sem_acento = unicodedata.normalize("NFKD", str(nome))
     sem_acento = "".join(ch for ch in sem_acento if not unicodedata.combining(ch))
     return re.sub(r"[^a-zA-Z0-9]+", "_", sem_acento.lower()).strip("_")
@@ -196,7 +196,7 @@ ARQUIVOS_PROJETO = {
 
 
 def verificar_ou_extrair_dados() -> Path | None:
-    """Localiza a pasta de dados e extrai o .zip se ele estiver lá."""
+    
     data_dir = Path("Data") if Path("Data").exists() else Path("data")
     if not data_dir.exists():
         print("❌ Diretório Data/ ou data/ não encontrado.")
@@ -215,7 +215,7 @@ def verificar_ou_extrair_dados() -> Path | None:
 
 
 def localizar_csv(pasta_dados: Path, nome_csv: str) -> Path | None:
-    """Localiza o CSV na pasta de dados ou em subpastas extraídas."""
+    
     direto = pasta_dados / nome_csv
     if direto.exists():
         return direto
@@ -225,7 +225,7 @@ def localizar_csv(pasta_dados: Path, nome_csv: str) -> Path | None:
 
 
 def alinhar_chunk_raw(chunk: pd.DataFrame, tabela: str) -> pd.DataFrame:
-    """Alinha e renomeia as colunas do chunk para a estrutura exata da tabela raw_*."""
+    
     mapa_tabela = MAPEAMENTO_COLUNAS.get(tabela, {})
     colunas_norm = {normalizar_nome_coluna(col): col for col in chunk.columns}
 
@@ -253,7 +253,7 @@ def alinhar_chunk_raw(chunk: pd.DataFrame, tabela: str) -> pd.DataFrame:
 
 
 def carregar_csv(tabela: str, arquivo_csv: Path) -> bool:
-    """Trunca a tabela Raw e carrega o CSV em blocos preservando os dados brutos."""
+    
     conexao = conectar(NOME_BANCO)
     if conexao is None:
         print(f"❌ Não foi possível conectar ao banco {NOME_BANCO}")
