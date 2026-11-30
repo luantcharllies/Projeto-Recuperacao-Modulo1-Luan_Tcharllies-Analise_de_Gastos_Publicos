@@ -1,0 +1,26 @@
+# Credenciais e ambiente
+.env
+*.env
+.env
+.venv/
+.venv
+venv/
+*.venv
+
+# Dados e ficheiros extraídos
+*.zip
+.zip
+.zip/
+*.csv
+.csv/
+.csv
+data/
+Data/
+Data
+.Data
+
+# Cache do Python
+__pycache__/
+.__pycache__/
+__pycache__
+*.py[cod]
